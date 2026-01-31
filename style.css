@@ -1,0 +1,501 @@
+/* ================================
+   GLOBAL STYLES
+=================================== */
+* {
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: Arial, sans-serif;
+
+    /* Smooth scrolling behavior */
+    scroll-behavior: smooth;
+
+    /* Adds padding for in-page anchor jumps (like #about) */
+    scroll-padding-top: 10px;
+}
+
+
+
+/* ================================
+   HERO SECTION
+=================================== */
+.hero {
+    height: 80vh; /* 80% of viewport height */
+    width: 100%; /* Full width */
+
+    /* Background Image */
+    background: url("images/hero-img.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* Center content */
+    display: grid;
+    place-items: center;
+    text-align: center;
+
+    /* Text styling */
+    color: white;
+
+    /* Positioning */
+    position: relative; /* Required if you add overlays/elements later */
+    overflow: hidden;   /* Prevents image overflow */
+}
+
+.hero-content {
+    border: 1px solid white;
+    width: 400px;
+    height: 200px;
+
+    /* Flexbox centering */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    gap: 0; /* Removes extra spacing */
+}
+
+.hero-content > h2 {
+    font-size: 50px;
+    font-weight: 100;
+    margin-bottom: 0px;
+}
+
+.hero-content > p {
+    font-size: 20px;
+    font-weight: lighter;
+    margin-top: 20px;
+}
+
+
+/* ================================
+   ABOUT SECTION
+=================================== */
+.about {
+    padding: 80px 0;
+    background: #f4f4f4;
+}
+
+.about-content {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+    color: #333;
+}
+
+.about-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+
+/* ================================
+   GALLERY SECTION
+=================================== */
+.gallery {
+  padding: 60px 20px;
+  text-align: center;
+  background: #f9f9f9; /* Light background to make images pop */
+}
+
+.gallery h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.gallery p {
+  font-size: 18px;
+  margin-bottom: 40px;
+  color: #666;
+}
+
+/* Responsive image grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+
+  /* Hover effect */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+}
+
+
+/* ================================
+   SERVICES SECTION
+=================================== */
+.services {
+  padding: 60px 20px;
+  text-align: center;
+  background: #f9f9f9;
+}
+
+.services h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.services-intro {
+  font-size: 18px;
+  margin-bottom: 40px;
+  color: #555;
+}
+
+/* Grid layout for service cards */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.service-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.service-card h3 {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.service-card p {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Hover animation */
+.service-card:hover {
+  transform: translateY(-5px);
+  transition: transform 0.3s ease;
+}
+
+
+/* ================================
+   CONTACT SECTION
+=================================== */
+.contact {
+  padding: 60px 20px;
+  background: #fff;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.contact-intro {
+  font-size: 18px;
+  margin-bottom: 40px;
+  color: #555;
+}
+
+/* Two-column layout (info + form) */
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.contact-info {
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Form inputs */
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* Form button */
+.contact-form button {
+  padding: 14px;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #555;
+}
+
+/* ✅ Responsive adjustment */
+@media (max-width: 768px) {
+  .contact-container {
+    grid-template-columns: 1fr; /* Stack on small screens */
+  }
+}
+
+
+
+
+/* ================================
+   FOOTER SECTION
+=================================== */
+.site-footer {
+  background: #111;
+  color: #fff;
+  padding: 50px 20px 20px;
+  text-align: center;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto 30px;
+}
+
+.footer-about p {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #bbb;
+}
+
+/* Links */
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin: 8px 0;
+}
+
+.footer-links ul li a {
+  color: #bbb;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links ul li a:hover {
+  color: #fff;
+}
+
+/* Social media links */
+.footer-social a {
+  display: inline-block;
+  margin-right: 15px;
+  color: #bbb;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-social a:hover {
+  color: #fff;
+}
+
+/* Bottom note */
+.footer-bottom {
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  font-size: 14px;
+  color: #888;
+}
+
+
+/* ================================
+   SCROLL ANIMATIONS
+=================================== */
+
+/* Hidden state (before entering viewport) */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+/* Visible state (when scrolled into view) */
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================================
+   📱 RESPONSIVE STYLES (Small Screens)
+   Triggered for devices up to 600px width
+=================================== */
+@media (max-width: 600px) {
+
+  /* ================================
+     HERO SECTION
+  =================================== */
+  .hero {
+    height: 60vh;           /* Reduce hero height on mobile */
+    padding: 0 10px;        /* Add side padding */
+  }
+
+  .hero-content {
+    width: 90%;             /* Use % instead of fixed px */
+    height: auto;           /* Auto height for flexibility */
+    padding: 20px;          /* Add breathing space */
+  }
+
+  .hero-content h2 {
+    font-size: 32px;        /* Scale down heading */
+  }
+
+  .hero-content p {
+    font-size: 16px;        /* Smaller text */
+    margin-top: 10px;       /* Reduce spacing */
+  }
+
+
+  /* ================================
+     ABOUT SECTION
+  =================================== */
+  .about {
+    padding: 40px 15px;     /* Less padding on mobile */
+  }
+
+  .about-content h2 {
+    font-size: 2rem;        /* Resize heading */
+  }
+
+  .about-content p {
+    font-size: 15px;        /* Slightly smaller body text */
+    line-height: 1.6;       /* Maintain readability */
+  }
+
+
+  /* ================================
+     GALLERY SECTION
+  =================================== */
+  .gallery {
+    padding: 40px 15px;     /* Compact padding */
+  }
+
+  .gallery h2 {
+    font-size: 28px;        /* Smaller heading */
+  }
+
+  .gallery p {
+    font-size: 16px;        /* Resize description */
+    margin-bottom: 25px;    /* Reduce spacing */
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr; /* Stack images in single column */
+    gap: 10px;                  /* Tight gap between images */
+  }
+
+
+  /* ================================
+     SERVICES SECTION
+  =================================== */
+  .services {
+    padding: 40px 15px;     /* Compact padding */
+  }
+
+  .services h2 {
+    font-size: 28px;        /* Smaller section heading */
+  }
+
+  .services-intro {
+    font-size: 16px;        /* Smaller intro text */
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr; /* Stack service cards */
+    gap: 20px;                  /* Reduce spacing */
+  }
+
+  .service-card {
+    padding: 20px;          /* Slightly tighter card spacing */
+  }
+
+
+  /* ================================
+     CONTACT SECTION
+  =================================== */
+  .contact {
+    padding: 40px 15px;
+  }
+
+  .contact h2 {
+    font-size: 28px;
+  }
+
+  .contact-intro {
+    font-size: 16px;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr; /* Stack info + form */
+    gap: 20px;
+  }
+
+  .contact-info {
+    font-size: 15px;        /* Adjust info font size */
+  }
+
+
+  /* ================================
+     FOOTER SECTION
+  =================================== */
+  .footer-container {
+    grid-template-columns: 1fr; /* Stack footer columns */
+    gap: 20px;
+  }
+
+  .footer-about p {
+    font-size: 13px;        /* Smaller footer text */
+  }
+
+  .footer-links ul li a,
+  .footer-social a {
+    font-size: 14px;        /* Resize links */
+  }
+
+  .footer-bottom {
+    font-size: 12px;        /* Smaller copyright text */
+  }
+}
